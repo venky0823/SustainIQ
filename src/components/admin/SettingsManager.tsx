@@ -42,8 +42,8 @@ export function SettingsManager({ user, settings, onClickSfx }: SettingsManagerP
     setSavingSite(true)
     try {
       await saveSiteSettings({
-        title: title.trim() || 'CRAFTSITE',
-        subtitle: subtitle.trim() || 'LIVE EVENT HUB • REAL-TIME SYNC',
+        title: title.trim() || 'SUSTAIN-IQ',
+        subtitle: subtitle.trim() || 'MINE IDEAS, CRAFT THE FUTURE.',
         transitionMode,
         autoPlayMs: Math.max(3, Number(autoPlaySec) || 5) * 1000,
       })

@@ -28,15 +28,15 @@ export function HeaderBar({
       <div className="mc-gui-window-dark px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         {/* Brand & Torch-Flicker Heading */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="mc-inv-slot p-1.5 shrink-0">
-            <MinecraftItemIcon id="torch" size={28} />
+          <div className="mc-inv-slot p-1.5 shrink-0 border-[#84cc16]">
+            <MinecraftItemIcon id="emerald" size={28} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-pixel text-sm sm:text-lg text-[#FCDB05] torch-glow-heading truncate">
+            <h1 className="font-pixel text-sm sm:text-xl sustain-title-3d truncate">
               {title}
             </h1>
-            <p className="font-vt text-base sm:text-lg text-zinc-300 leading-none mt-0.5 truncate">
-              {subtitle}
+            <p className="font-vt text-base sm:text-lg text-amber-200 tracking-wider leading-none mt-1 truncate">
+              — {subtitle} —
             </p>
           </div>
         </div>

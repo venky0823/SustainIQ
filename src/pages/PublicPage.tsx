@@ -37,7 +37,7 @@ export function PublicPage({ isNight, onClickSfx }: PublicPageProps) {
 
       {/* One main rounded container split into two columns (65% left / 35% right on desktop) */}
       <div
-        className={`mc-main-shell p-3 sm:p-5 flex flex-col lg:flex-row items-stretch gap-4 sm:gap-5 ${
+        className={`mc-main-shell voxel-corner p-3 sm:p-5 flex flex-col lg:flex-row items-stretch gap-4 sm:gap-5 ${
           isNight ? 'night' : ''
         }`}
       >
