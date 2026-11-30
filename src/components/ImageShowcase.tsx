@@ -13,7 +13,7 @@ interface ImageShowcaseProps {
 
 const DISSOLVE_TILES = Array.from({ length: 40 }, (_, i) => ({
   id: i,
-  delayMs: ((i * 37) % 13) * 28,
+  delayMs: ((i * 37) % 10) * 18,
   shade: i % 3 === 0 ? '#2f2f35' : i % 2 === 0 ? '#44444c' : '#1f1f24',
 }))
 
@@ -27,6 +27,7 @@ export function ImageShowcase({
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [transitionKey, setTransitionKey] = useState(0)
+  const [isDissolving, setIsDissolving] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
 
   const safeIndex = images.length > 0 ? activeIndex % images.length : 0
@@ -38,9 +39,16 @@ export function ImageShowcase({
       const normalized = (nextIdx + images.length) % images.length
       setActiveIndex(normalized)
       setTransitionKey((k) => k + 1)
+      setIsDissolving(true)
     },
     [images.length],
   )
+
+  useEffect(() => {
+    if (!isDissolving) return
+    const timer = window.setTimeout(() => setIsDissolving(false), 540)
+    return () => window.clearTimeout(timer)
+  }, [isDissolving, transitionKey])
 
   const goNext = useCallback(() => goTo(safeIndex + 1), [goTo, safeIndex])
   const goPrev = useCallback(() => goTo(safeIndex - 1), [goTo, safeIndex])
@@ -67,7 +75,7 @@ export function ImageShowcase({
   }, [lightboxOpen, goNext, goPrev])
 
   const dissolveOverlay = useMemo(() => {
-    if (transitionMode !== 'block-dissolve' || transitionKey === 0) return null
+    if (transitionMode !== 'block-dissolve' || !isDissolving || transitionKey === 0) return null
     return (
       <div
         key={transitionKey}
@@ -86,7 +94,7 @@ export function ImageShowcase({
         ))}
       </div>
     )
-  }, [transitionMode, transitionKey])
+  }, [transitionMode, isDissolving, transitionKey])
 
   return (
     <section

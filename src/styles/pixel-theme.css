@@ -459,7 +459,7 @@ body {
 }
 
 .animate-block-dissolve {
-  animation: blockDissolveTile 460ms steps(5) forwards;
+  animation: blockDissolveTile 320ms steps(5) forwards;
 }
 
 /* Sky & Cloud animations */

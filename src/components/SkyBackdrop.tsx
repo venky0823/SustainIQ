@@ -42,7 +42,7 @@ export function SkyBackdrop({ isNight }: SkyBackdropProps) {
         ))}
 
       {/* Pixel Sun / Moon */}
-      <div className="absolute top-8 right-8 sm:top-12 sm:right-16">
+      <div className="absolute top-24 right-5 sm:top-24 sm:right-12">
         {isNight ? (
           <div
             className="w-16 h-16 sm:w-20 sm:h-20 bg-[#e2e8f0] border-4 border-[#94a3b8] shadow-[0_0_0_4px_rgba(226,232,240,0.2)]"
