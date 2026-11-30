@@ -1,39 +1,52 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react'
+import { useParticles } from '../hooks/useParticles'
 
-type ButtonVariant = 'stone' | 'grass' | 'diamond' | 'gold' | 'redstone' | 'deepslate'
+export type PixelButtonVariant = 'default' | 'grass' | 'redstone' | 'gold'
 
 interface PixelButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
+  variant?: PixelButtonVariant
   children: ReactNode
   onSoundClick?: () => void
+  particlePalette?: string[]
 }
 
-const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  stone: 'bg-[#7F7F7F] text-white',
-  grass: 'bg-[#5DA130] text-white',
-  diamond: 'bg-[#2DD4D4] text-[#141414]',
-  gold: 'bg-[#FCDB05] text-[#141414]',
-  redstone: 'bg-[#B91C1C] text-white',
-  deepslate: 'bg-[#3C3C3C] text-white',
+const VARIANT_CLASSES: Record<PixelButtonVariant, string> = {
+  default: 'mc-btn',
+  grass: 'mc-btn mc-btn-grass',
+  redstone: 'mc-btn mc-btn-redstone',
+  gold: 'mc-btn mc-btn-gold',
 }
 
+/**
+ * Blocky 3D Minecraft button with classic grey-stone-to-hover-green styling
+ * and a block-breaking pixel particle burst on click.
+ */
 export function PixelButton({
-  variant = 'stone',
+  variant = 'default',
   children,
   className = '',
   onClick,
   onSoundClick,
+  particlePalette,
   type = 'button',
   ...props
 }: PixelButtonProps) {
+  const { spawnBurst } = useParticles()
+
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX || rect.left + rect.width / 2
+    const y = e.clientY || rect.top + rect.height / 2
+    spawnBurst(x, y, particlePalette)
+    onSoundClick?.()
+    onClick?.(e)
+  }
+
   return (
     <button
       type={type}
-      onClick={(e) => {
-        onSoundClick?.()
-        onClick?.(e)
-      }}
-      className={`stone-btn font-pixel text-xs sm:text-sm px-4 py-3 cursor-pointer inline-flex items-center justify-center gap-2 select-none ${VARIANT_CLASSES[variant]} ${className}`}
+      onClick={handleClick}
+      className={`${VARIANT_CLASSES[variant]} font-pixel text-[11px] sm:text-xs px-4 py-2.5 cursor-pointer inline-flex items-center justify-center gap-2 select-none ${className}`}
       {...props}
     >
       {children}
