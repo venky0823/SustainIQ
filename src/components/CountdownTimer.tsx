@@ -137,9 +137,18 @@ export function CountdownTimer({ timer, loading = false }: CountdownTimerProps) 
         </div>
       ) : (
         <div
-          className="mc-gui-inset py-4 px-3 flex items-center justify-center gap-2 sm:gap-4"
+          className="mc-gui-inset relative py-4 px-3 flex items-center justify-center gap-2 sm:gap-4 overflow-hidden"
           aria-label={`Time remaining: ${hh} hours, ${mm} minutes, ${ss} seconds`}
         >
+          {/* Decorative Pixel Redstone Dust Traces */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:flex items-center gap-1 mr-1 opacity-85"
+          >
+            <span className="w-2.5 h-2.5 bg-[#ef4444] border border-[#7f1d1d] shadow-[0_0_8px_#ef4444]" />
+            <span className="w-4 h-1 bg-[#dc2626] shadow-[0_0_6px_#ef4444]" />
+          </div>
+
           <RedstoneUnit value={hh} label="HRS" />
           <span className="font-pixel text-xl sm:text-3xl redstone-digit-glow pb-4" aria-hidden="true">
             :
@@ -149,6 +158,14 @@ export function CountdownTimer({ timer, loading = false }: CountdownTimerProps) 
             :
           </span>
           <RedstoneUnit value={ss} label="SEC" />
+
+          <div
+            aria-hidden="true"
+            className="hidden sm:flex items-center gap-1 ml-1 opacity-85"
+          >
+            <span className="w-4 h-1 bg-[#dc2626] shadow-[0_0_6px_#ef4444]" />
+            <span className="w-2.5 h-2.5 bg-[#ef4444] border border-[#7f1d1d] shadow-[0_0_8px_#ef4444]" />
+          </div>
         </div>
       )}
 

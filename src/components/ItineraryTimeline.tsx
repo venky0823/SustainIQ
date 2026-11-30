@@ -47,10 +47,15 @@ export function ItineraryTimeline({
 
       {/* Book & Quill Parchment Body */}
       <div
-        className={`flex-1 p-3 sm:p-4 overflow-y-auto ${
+        className={`relative flex-1 p-3 sm:p-4 overflow-y-auto ${
           isNight ? 'mc-book-page-night' : 'mc-book-page'
         }`}
       >
+        {/* Decorative Red Bookmark Ribbon */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 right-5 w-4 h-6 bg-[#b91c1c] border-x-2 border-b-2 border-[#450a0a]"
+        />
         {loading ? (
           <div className="py-10 text-center">
             <p className="font-pixel text-xs opacity-70 animate-pulse">
