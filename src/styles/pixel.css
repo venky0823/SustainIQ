@@ -1,0 +1,221 @@
+/* Pixel-perfect & blocky Minecraft-inspired custom styles */
+
+:root {
+  --vf-grass: #5da130;
+  --vf-dirt: #8b5a2b;
+  --vf-stone: #7f7f7f;
+  --vf-deepslate: #3c3c3c;
+  --vf-diamond: #2dd4d4;
+  --vf-gold: #fcdb05;
+  --vf-redstone: #b91c1c;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Global keyboard focus outline for accessibility */
+.pixel-focus:focus-visible {
+  outline: 4px solid #fcdb05;
+  outline-offset: 2px;
+}
+
+/* Stone texture pattern using pure CSS gradients */
+.stone-texture {
+  background-color: #7f7f7f;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+    linear-gradient(rgba(0, 0, 0, 0.12) 25%, transparent 25%),
+    linear-gradient(270deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%);
+  background-size: 16px 16px;
+}
+
+/* Deepslate texture pattern */
+.deepslate-texture {
+  background-color: #3c3c3c;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 50%, transparent 50%),
+    linear-gradient(rgba(0, 0, 0, 0.16) 50%, transparent 50%);
+  background-size: 16px 16px;
+}
+
+/* Inventory panel bevel (light top-left, dark bottom-right) */
+.pixel-panel {
+  background-color: #c6c6c6;
+  border: 4px solid #1a1a1a;
+  box-shadow:
+    inset 4px 4px 0px #ffffff,
+    inset -4px -4px 0px #555555,
+    6px 6px 0px #111111;
+}
+
+.pixel-panel-dark {
+  background-color: #2f2f2f;
+  border: 4px solid #111111;
+  box-shadow:
+    inset 4px 4px 0px #4f4f4f,
+    inset -4px -4px 0px #1a1a1a,
+    6px 6px 0px #0a0a0a;
+}
+
+/* Inventory slot (inset bevel: dark top-left, light bottom-right) */
+.pixel-slot {
+  background-color: #8b8b8b;
+  border: 3px solid #1a1a1a;
+  box-shadow:
+    inset 3px 3px 0px #373737,
+    inset -3px -3px 0px #dadada;
+}
+
+.pixel-slot:hover {
+  background-color: #9e9e9e;
+}
+
+.pixel-slot-active {
+  background-color: #a8a8a8;
+  border: 3px solid #fcdb05;
+  box-shadow:
+    inset 3px 3px 0px #4b4b4b,
+    inset -3px -3px 0px #ffffff,
+    0 0 0 2px #1a1a1a;
+}
+
+/* Beveled stone button with hover lighten & press down effect */
+.pixel-btn {
+  border: 4px solid #1a1a1a;
+  box-shadow:
+    inset 3px 3px 0px rgba(255, 255, 255, 0.45),
+    inset -3px -3px 0px rgba(0, 0, 0, 0.45),
+    4px 4px 0px #1a1a1a;
+  transition: transform 60ms steps(2), filter 100ms ease, box-shadow 60ms steps(2);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow:
+    inset 3px 3px 0px rgba(0, 0, 0, 0.35),
+    inset -3px -3px 0px rgba(255, 255, 255, 0.2),
+    1px 1px 0px #1a1a1a;
+}
+
+/* Dark-purple bordered item tooltip */
+.pixel-tooltip {
+  background-color: rgba(16, 0, 16, 0.96);
+  border: 3px solid #5000ff;
+  outline: 3px solid #100010;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.75);
+}
+
+/* Pixel sky gradients */
+.sky-day {
+  background: linear-gradient(180deg, #5691ff 0%, #87beff 55%, #cce7ff 100%);
+}
+
+.sky-night {
+  background: linear-gradient(180deg, #070b1a 0%, #0f1735 55%, #1d2951 100%);
+}
+
+/* Grass & dirt pixel terrain strip */
+.terrain-grass-top {
+  height: 24px;
+  background-color: #5da130;
+  background-image:
+    linear-gradient(90deg, #4f8c27 25%, transparent 25%, transparent 50%, #72be3d 50%, #72be3d 75%, transparent 75%),
+    linear-gradient(180deg, transparent 60%, #437a20 60%);
+  background-size: 32px 24px;
+  border-top: 4px solid #1a1a1a;
+  border-bottom: 4px solid #355e18;
+}
+
+.terrain-dirt-ground {
+  background-color: #8b5a2b;
+  background-image:
+    radial-gradient(#6b421b 20%, transparent 20%),
+    radial-gradient(#a06b38 20%, transparent 20%);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+}
+
+/* Subtle pixel animations */
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(-18%);
+  }
+  100% {
+    transform: translateX(118%);
+  }
+}
+
+@keyframes pixel-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes item-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift 48s linear infinite;
+}
+
+.animate-cloud-med {
+  animation: cloud-drift 34s linear infinite;
+}
+
+.animate-pixel-float {
+  animation: pixel-float 3.2s steps(4) infinite;
+}
+
+.animate-pixel-float-delayed {
+  animation: pixel-float 3.8s steps(4) 0.9s infinite;
+}
+
+.animate-item-pulse {
+  animation: item-pulse 2.2s steps(3) infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.6s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-med,
+  .animate-pixel-float,
+  .animate-pixel-float-delayed,
+  .animate-item-pulse,
+  .animate-twinkle {
+    animation: none !important;
+  }
+
+  .pixel-btn {
+    transition: none !important;
+  }
+}
